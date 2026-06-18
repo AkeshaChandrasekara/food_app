@@ -1,0 +1,76 @@
+<!-- src/app/components/orders/order-list/order-list.component.html -->
+<div class="orders-container">
+  <div class="orders-header">
+    <h1>My Orders</h1>
+    <div class="status-filter">
+      <label for="statusFilter">Filter by status:</label>
+      <select id="statusFilter" [(ngModel)]="selectedStatus" (change)="loadOrders()">
+        <option *ngFor="let status of statuses" [value]="status">
+          {{ status === 'ALL' ? 'All Orders' : getStatusLabel(status) }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading orders...</p>
+  </div>
+
+  <div *ngIf="!isLoading && orders && orders.length > 0" class="orders-list">
+    <div *ngFor="let order of getFilteredOrders()" class="order-card">
+      <div class="order-header">
+        <div class="order-id-date">
+          <span class="order-id">Order #{{ order.id }}</span>
+          <span class="order-date">{{ formatDate(order.orderDate) }}</span>
+        </div>
+        <div class="order-status" [style.background]="getStatusColor(order.status)">
+          {{ getStatusLabel(order.status) }}
+        </div>
+      </div>
+
+      <div class="order-items">
+        <div *ngFor="let item of order.items" class="order-item">
+          <div class="item-info">
+            <span class="item-name">{{ item.foodItem.name || 'Unknown Item' }}</span>
+            <span class="item-quantity">× {{ item.quantity }}</span>
+          </div>
+          <span class="item-price">${{ (item.price * item.quantity).toFixed(2) }}</span>
+        </div>
+      </div>
+
+      <div class="order-footer">
+        <div class="order-details">
+          <span class="delivery-info">
+            <span class="info-icon">📍</span>
+            {{ order.deliveryAddress || 'No address provided' }}
+          </span>
+          <span class="delivery-info">
+            <span class="info-icon">📞</span>
+            {{ order.phoneNumber || 'No phone number' }}
+          </span>
+        </div>
+        <div class="order-total">
+          <span class="total-label">Total:</span>
+          <span class="total-amount">${{ order.totalAmount.toFixed(2) || '0.00' }}</span>
+        </div>
+      </div>
+
+      <div class="order-actions" *ngIf="order.status !== 'DELIVERED' && order.status !== 'CANCELLED'">
+        <button (click)="trackOrder(order.id!)" class="track-btn">Track Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && (!orders || orders.length === 0)" class="empty-orders">
+    <div class="empty-icon">📦</div>
+    <h2>No orders yet</h2>
+    <p>Start ordering your favorite food items now!</p>
+    <a routerLink="/food" class="btn-primary">Browse Menu</a>
+  </div>
+
+  <div *ngIf="!isLoading && orders && orders.length > 0 && getFilteredOrders().length === 0" class="empty-filter">
+    <p>No orders found with status: {{ getStatusLabel(selectedStatus) }}</p>
+    <button (click)="selectedStatus = 'ALL'; loadOrders()" class="btn-primary">View All Orders</button>
+  </div>
+</div>

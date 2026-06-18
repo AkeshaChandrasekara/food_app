@@ -1,0 +1,80 @@
+<!-- src/app/components/food/food-detail/food-detail.component.html -->
+<div class="detail-container">
+  <button (click)="goBack()" class="back-btn">← Back to Menu</button>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading details...</p>
+  </div>
+
+  <div *ngIf="!isLoading && foodItem" class="detail-card">
+    <div class="detail-image">
+      <img [src]="foodItem.imageUrl || 'assets/default-food.jpg'" [alt]="foodItem.name">
+      <div class="status-badge" [class.available]="foodItem.isAvailable">
+        {{ foodItem.isAvailable ? 'Available' : 'Unavailable' }}
+      </div>
+    </div>
+
+    <div class="detail-content">
+      <div class="detail-header">
+        <h1>{{ foodItem.name }}</h1>
+        <span class="category-tag">{{ foodItem.category }}</span>
+      </div>
+
+      <div class="detail-meta">
+        <span class="meta-item">
+          <span class="meta-icon">⏱</span>
+          Prep Time: {{ foodItem.preparationTime || 30 }} min
+        </span>
+        <span class="meta-item">
+          <span class="meta-icon">⭐</span>
+          Rating: 4.5/5
+        </span>
+      </div>
+
+      <p class="detail-description">
+        {{ foodItem.description || 'No description available for this item.' }}
+      </p>
+
+      <div class="detail-price">
+        <span class="price">${{ foodItem.price.toFixed(2) || '0.00' }}</span>
+      </div>
+
+      <div class="detail-actions">
+        <div class="quantity-control">
+          <button (click)="decreaseQuantity()" [disabled]="quantity <= 1" class="qty-btn">-</button>
+          <span class="quantity">{{ quantity }}</span>
+          <button (click)="increaseQuantity()" class="qty-btn">+</button>
+        </div>
+
+        <button
+          (click)="addToCart()"
+          [disabled]="!foodItem.isAvailable"
+          class="add-btn">
+          {{ foodItem.isAvailable ? 'Add to Cart' : 'Sold Out' }}
+        </button>
+      </div>
+
+      <div class="detail-features">
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          <span>Fresh Ingredients</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          <span>Halal Certified</span>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          <span>Fast Delivery</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && !foodItem" class="not-found">
+    <h2>Food item not found</h2>
+    <p>Sorry, the item you're looking for doesn't exist.</p>
+    <a routerLink="/food" class="btn-primary">Back to Menu</a>
+  </div>
+</div>

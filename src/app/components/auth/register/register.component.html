@@ -1,0 +1,165 @@
+<!-- src/app/components/auth/register/register.component.html -->
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-header">
+      <h2>Create Account</h2>
+      <p>Join us and start ordering</p>
+    </div>
+
+    <div *ngIf="success" class="success-message">
+      Registration successful! Redirecting to login...
+    </div>
+
+    <form #registerForm="ngForm" (ngSubmit)="onSubmit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+
+            name="fullName"
+            ngModel
+            #fullNameCtrl="ngModel"
+            class="form-control"
+            required
+            minlength="2"
+            [class.error]="fullNameCtrl.invalid && fullNameCtrl.touched"
+            placeholder="Enter your full name">
+          <div class="error-message" *ngIf="fullNameCtrl.invalid && fullNameCtrl.touched">
+            <span *ngIf="fullNameCtrl.errors?.['required']">Full name is required</span>
+            <span *ngIf="fullNameCtrl.errors?.['minlength']">Name must be at least 2 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            ngModel
+            #usernameCtrl="ngModel"
+            class="form-control"
+            required
+            minlength="3"
+            [class.error]="usernameCtrl.invalid && usernameCtrl.touched"
+            placeholder="Choose a username">
+          <div class="error-message" *ngIf="usernameCtrl.invalid && usernameCtrl.touched">
+            <span *ngIf="usernameCtrl.errors?.['required']">Username is required</span>
+            <span *ngIf="usernameCtrl.errors?.['minlength']">Username must be at least 3 characters</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          ngModel
+          #emailCtrl="ngModel"
+          class="form-control"
+          required
+          [class.error]="emailCtrl.invalid && emailCtrl.touched"
+          placeholder="Enter your email">
+        <div class="error-message" *ngIf="emailCtrl.invalid && emailCtrl.touched">
+          <span *ngIf="emailCtrl.errors?.['required']">Email is required</span>
+          <span *ngIf="emailCtrl.errors?.['email']">Please enter a valid email</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            ngModel
+            #passwordCtrl="ngModel"
+            class="form-control"
+            required
+            minlength="6"
+            [class.error]="passwordCtrl.invalid && passwordCtrl.touched"
+            placeholder="Create password">
+          <div class="error-message" *ngIf="passwordCtrl.invalid && passwordCtrl.touched">
+            <span *ngIf="passwordCtrl.errors?.['required']">Password is required</span>
+            <span *ngIf="passwordCtrl.errors?.['minlength']">Password must be at least 6 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            ngModel
+            #confirmPasswordCtrl="ngModel"
+            class="form-control"
+            required
+            [class.error]="(confirmPasswordCtrl.invalid && confirmPasswordCtrl.touched) || (passwordCtrl.value && confirmPasswordCtrl.value && passwordCtrl.value !== confirmPasswordCtrl.value && confirmPasswordCtrl.touched)"
+            placeholder="Confirm password">
+          <div class="error-message" *ngIf="confirmPasswordCtrl.touched">
+            <span *ngIf="confirmPasswordCtrl.errors?.['required']">Confirm password is required</span>
+            <span *ngIf="passwordCtrl.value && confirmPasswordCtrl.value && passwordCtrl.value !== confirmPasswordCtrl.value">Passwords do not match</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNumber">Phone Number</label>
+        <input
+          type="tel"
+          id="phoneNumber"
+          name="phoneNumber"
+          ngModel
+          #phoneNumberCtrl="ngModel"
+          class="form-control"
+          required
+          pattern="[0-9]{10,15}"
+          [class.error]="phoneNumberCtrl.invalid && phoneNumberCtrl.touched"
+          placeholder="Enter phone number">
+        <div class="error-message" *ngIf="phoneNumberCtrl.invalid && phoneNumberCtrl.touched">
+          <span *ngIf="phoneNumberCtrl.errors?.['required']">Phone number is required</span>
+          <span *ngIf="phoneNumberCtrl.errors?.['pattern']">Enter a valid phone number (10-15 digits)</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Delivery Address</label>
+        <input
+          type="text"
+          id="address"
+          name="address"
+          ngModel
+          #addressCtrl="ngModel"
+          class="form-control"
+          required
+          minlength="5"
+          [class.error]="addressCtrl.invalid && addressCtrl.touched"
+          placeholder="Enter your address">
+        <div class="error-message" *ngIf="addressCtrl.invalid && addressCtrl.touched">
+          <span *ngIf="addressCtrl.errors?.['required']">Address is required</span>
+          <span *ngIf="addressCtrl.errors?.['minlength']">Address must be at least 5 characters</span>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="error">{{ error }}</div>
+
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="registerForm.invalid || isLoading">
+        <span *ngIf="!isLoading">Register</span>
+        <span *ngIf="isLoading">Creating account...</span>
+      </button>
+    </form>
+
+    <div class="register-footer">
+      <p>Already have an account? <a routerLink="/login">Login here</a></p>
+    </div>
+  </div>
+</div>

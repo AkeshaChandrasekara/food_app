@@ -1,0 +1,74 @@
+<!-- src/app/components/cart/cart.component.html -->
+<div class="cart-container">
+  <div class="cart-header">
+    <h1>Shopping Cart</h1>
+    <span class="item-count">{{ getTotalItems() }} items</span>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-spinner">
+    <div class="spinner"></div>
+    <p>Loading cart...</p>
+  </div>
+
+  <div *ngIf="!isLoading && cart && cart.items && cart.items.length > 0" class="cart-content">
+    <div class="cart-items">
+      <div *ngFor="let item of cart.items" class="cart-item">
+        <div class="item-image">
+          <img [src]="item.foodItem.imageUrl || 'assets/default-food.jpg'" [alt]="item.foodItem.name">
+        </div>
+
+        <div class="item-details">
+          <h3>{{ item.foodItem.name }}</h3>
+          <p class="item-category">{{ item.foodItem.category }}</p>
+          <span class="item-price">${{ item.price.toFixed(2) }}</span>
+        </div>
+
+        <div class="item-actions">
+          <div class="quantity-control">
+            <button (click)="updateQuantity(item.id!, item.quantity - 1)" class="qty-btn">-</button>
+            <span class="quantity">{{ item.quantity }}</span>
+            <button (click)="updateQuantity(item.id!, item.quantity + 1)" class="qty-btn">+</button>
+          </div>
+          <span class="item-total">${{ (item.price * item.quantity).toFixed(2) }}</span>
+          <button (click)="removeItem(item.id!)" class="remove-btn">Remove</button>
+        </div>
+      </div>
+
+      <div class="cart-actions-bottom">
+        <button (click)="clearCart()" class="clear-btn">Clear Cart</button>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-row">
+        <span>Subtotal ({{ getTotalItems() }} items)</span>
+        <span>${{ cart.total.toFixed(2) }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <span>$2.00</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span class="total-amount">${{ (cart.total + 2).toFixed(2) }}</span>
+      </div>
+      <button
+        (click)="checkout()"
+        [disabled]="isPlacingOrder || cart.items.length === 0"
+        class="checkout-btn">
+        <span *ngIf="!isPlacingOrder">Proceed to Checkout</span>
+        <span *ngIf="isPlacingOrder">Placing Order...</span>
+      </button>
+      <p class="checkout-note">* Delivery fee may vary based on location</p>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && (!cart || !cart.items || cart.items.length === 0)" class="empty-cart">
+    <div class="empty-icon">🛒</div>
+    <h2>Your cart is empty</h2>
+    <p>Looks like you haven't added any items to your cart yet.</p>
+    <a routerLink="/food" class="btn-primary">Browse Menu</a>
+  </div>
+</div>
